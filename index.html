@@ -62,6 +62,7 @@ ol.steps b{min-width:54px;font-variant-numeric:tabular-nums}
 <text class="lbl" x="500" y="12" text-anchor="middle">new orders flow from Shopify into Cirro (the sync you switch on at 01:30)</text>
 </svg>
 </figure>
+<div class="card"><h2>Numbers <span class="small" id="nasof"></span></h2><div id="nums" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px"></div><div class="small" id="nnote" style="margin-top:8px"></div></div>
 <div class="card st"><h2>Current state <span class="small" id="asof"></span></h2><div class="small" id="stnote"></div><table><thead><tr><th>Piece</th><th>State</th><th>Last run or note</th></tr></thead><tbody id="sttab"></tbody></table></div>
 <div class="panel">
   <div class="card">
@@ -141,6 +142,8 @@ document.getElementById("prev").onclick=function(){go(cur<=0?S.length-1:cur-1,tr
 function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);return m<60?m+" min ago":m<2880?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 function lamp(k,c){var e=document.getElementById("lamp-"+k);if(e)e.setAttribute("class","lamp "+c)}
 function row(a,c,t,n){return "<tr><td>"+a+'</td><td><span class="pill '+c+'">'+t+"</span></td><td>"+n+"</td></tr>"}
+function tile(n,l,c){return '<div style="border:1px solid #444;border-radius:8px;padding:10px"><div style="font-size:26px;font-weight:700;color:'+(c||"inherit")+'">'+n+'</div><div class="small">'+l+'</div></div>'}
+function renderNums(s){var t=s.tracker,f=s.fixer_today,o="";if(t){var c=t.counts||{};o+=tile(t.total,"orders recreated since "+t.since)+tile(c.synced||0,"done: shipped and tracking pushed","#3fa65b")+tile(c.pending||0,"pending: shipped, tracking not pushed yet","#e3a93c")+tile(c.problem||0,"problems in Cirro","#d9534f")+tile(c.nopush||0,"no push needed (held or cancelled in Shopify)")+tile(c.cancelled||0,"cancelled")}if(f){o+=tile(f.fixed,"fixed by last fixer run","#3fa65b")+tile(f.needs_person,"need a person (last fixer run)","#e3a93c")+tile(f.missing_house_number,"of those: house number missing")+tile(f.po_box_skipped,"PO box orders skipped")}document.getElementById("nums").innerHTML=o||"No numbers yet.";document.getElementById("nasof").textContent=t?"(tracker built "+String(t.built).slice(0,16).replace("T"," ")+" UTC)":"";document.getElementById("nnote").textContent="Counts only. The order list itself is not public."}
 function loadStatus(){fetch("status.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
  var W=s.workflows,cls=function(w){return !w?"na":w.state==="success"?"ok":(w.state==="in_progress"||w.state==="queued")?"run":"bad"},txt=function(w){return !w?"no run yet":w.state==="success"?"worked":(w.state==="in_progress"?"running":w.state)};
  var rows="";
@@ -152,7 +155,7 @@ function loadStatus(){fetch("status.json?t="+Date.now(),{cache:"no-store"}).then
  rows+=row("Claude cloud task","na","planned","not built yet");
  document.getElementById("sttab").innerHTML=rows;
  document.getElementById("asof").textContent="as of "+new Date(s.generated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
- var age=Math.round((Date.now()-new Date(s.generated))/3600000);document.getElementById("stnote").textContent="Live: this page re-reads the status every minute. GitHub updates it at the start and end of every run."+(age>26?" Warning: no update for "+age+" hours, a scheduled run may have failed.":"");
+ renderNums(s);var age=Math.round((Date.now()-new Date(s.generated))/3600000);document.getElementById("stnote").textContent="Live: this page re-reads the status every minute. GitHub updates it at the start and end of every run."+(age>26?" Warning: no update for "+age+" hours, a scheduled run may have failed.":"");
 }).catch(function(){document.getElementById("stnote").textContent="status.json not loaded."});}
 loadStatus();setInterval(loadStatus,60000);
 document.getElementById("speed").onclick=function(){speed=speed===1?2:speed===2?0.5:1;this.textContent="Speed: "+(speed===1?"normal":speed===2?"fast":"slow");};
