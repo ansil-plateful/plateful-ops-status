@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-14T12:32:11.884Z",
+ "generated": "2026-12-14T12:43:06.527Z",
  "workflows": {
   "fixer-dry-run": {
-   "state": "success",
-   "at": "2026-12-14T12:01:46Z",
-   "url": "https://github.com/ansil-plateful/plateful-warehouse-ops/actions/runs/49280310034",
+   "state": "in_progress",
+   "at": "2026-12-14T12:43:06.527Z",
+   "url": "https://github.com/ansil-plateful/plateful-warehouse-ops/actions/runs/49288835646",
    "how": "workflow_dispatch"
   },
   "fixer-live": {
