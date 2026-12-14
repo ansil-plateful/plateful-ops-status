@@ -1,0 +1,51 @@
+{
+ "generated": "2026-12-14T12:32:11.884Z",
+ "workflows": {
+  "fixer-dry-run": {
+   "state": "success",
+   "at": "2026-12-14T12:01:46Z",
+   "url": "https://github.com/ansil-plateful/plateful-warehouse-ops/actions/runs/49280310034",
+   "how": "workflow_dispatch"
+  },
+  "fixer-live": {
+   "state": "success",
+   "at": "2026-12-14T12:18:31Z",
+   "url": "https://github.com/ansil-plateful/plateful-warehouse-ops/actions/runs/49283217318",
+   "how": "workflow_dispatch"
+  },
+  "handoff": {
+   "state": "in_progress",
+   "at": "2026-12-14T12:21:19Z",
+   "url": "https://github.com/ansil-plateful/plateful-warehouse-ops/actions/runs/49284981964",
+   "how": "workflow_dispatch"
+  }
+ },
+ "tracker": {
+  "built": "2026-12-14T11:30:45.545Z",
+  "since": "2026-12-07",
+  "counts": {
+   "synced": 779,
+   "nopush": 8,
+   "cancelled": 8,
+   "problem": 5,
+   "pending": 22
+  },
+  "total": 822
+ },
+ "fixer_today": {
+  "fixed": 0,
+  "needs_person": 82,
+  "missing_house_number": 68,
+  "po_box_skipped": 13,
+  "note": "cloud and Mac runs agree"
+ },
+ "built": {
+  "Fixer dry run": "works",
+  "Fixer live": "works, started by hand, create path not yet proven",
+  "Handoff build": "works",
+  "Claude cloud task": "planned",
+  "Tracker page auto publish": "planned",
+  "Shopify scripts": "planned",
+  "Duplicate check in cloud": "planned"
+ }
+}

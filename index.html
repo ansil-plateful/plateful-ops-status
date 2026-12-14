@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateful Ops live status</title>
+<meta name="claude:search" content="An animated flow diagram of the daily order fixing routine: Shopify and Cirro orders, the GitHub cloud runs at 00:30 and 03:30 Riga, the handoff file, the planned Claude cloud task, and the tracker page. Press play to watch each step; click a step to jump to it. Also called pipeline map or automation flow.">
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2430;--mut:#667085;--line:#d9d6cc;--panel:#ffffff;--act:#2f6fd6;--plan:#c98512;--you:#2a8a5a;--data:#6b7280;--hot:#d6432f}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--ink:#e8eaee;--mut:#9aa3b2;--line:#2c323c;--panel:#1b2028;--act:#6aa0ff;--plan:#e3a93c;--you:#4cc790;--data:#9aa3b2;--hot:#ff7a66}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:70ch}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+.legend .a{border-color:var(--act)}.legend .p{border-color:var(--plan);border-style:dashed}.legend .y{border-color:var(--you)}.legend .d{border-color:var(--data)}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+svg{display:block;width:100%;height:auto}
+.node rect{fill:var(--panel);stroke-width:2;transition:all .3s}
+.node text{fill:var(--ink);font-size:13px;font-weight:600}
+.node .t2{font-weight:400;font-size:11px;fill:var(--mut)}
+.node.act rect{stroke:var(--act)}.node.plan rect{stroke:var(--plan);stroke-dasharray:6 4}.node.you rect{stroke:var(--you)}.node.data rect{stroke:var(--data)}
+.node.on rect{stroke-width:4;filter:drop-shadow(0 0 6px var(--hot))}
+.edge{fill:none;stroke:var(--line);stroke-width:2.5;transition:stroke .3s}
+.edge.on{stroke:var(--hot)}
+.edge.plan{stroke-dasharray:6 5}
+.lbl{font-size:11px;fill:var(--mut)}
+.dot{fill:var(--hot)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-top:14px}
+@media (max-width:760px){.panel{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h2{font-size:16px;margin:0 0 4px}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 9px;font-size:12px;margin-left:6px}
+.tag.live{color:var(--act)}.tag.planned{color:var(--plan)}.tag.you{color:var(--you)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:flex;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+ol.steps li:hover{background:var(--bg)}
+ol.steps li.on{border-color:var(--hot);background:var(--bg)}
+ol.steps b{min-width:54px;font-variant-numeric:tabular-nums}
+.small{color:var(--mut);font-size:13px}
+.lamp{stroke:none}.lamp.ok{fill:#2fb36b}.lamp.run{fill:#e3a93c;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.25}}.lamp.bad{fill:#e0483a}.lamp.na{fill:#9aa3b2}
+.st{margin-top:14px}.st table{width:100%;border-collapse:collapse;font-size:13px}.st th,.st td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.st th{color:var(--mut);font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;border:1px solid currentColor}.pill.ok{color:#2fb36b}.pill.run{color:#c98512}.pill.bad{color:#e0483a}.pill.na{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Plateful Ops: live status and daily flow</h1>
+<p class="sub">Watch what happens in the background each day, in Riga time. Press Play, or click a step on the right. Solid boxes work today; dashed boxes are planned.</p>
+<div class="legend"><span><i class="a"></i>GitHub Actions (plain script, no AI)</span><span><i class="p"></i>Planned: Claude cloud task</span><span><i class="y"></i>You</span><span><i class="d"></i>Data and systems</span></div>
+<figure>
+<svg id="svg" viewBox="0 0 1000 500" role="img" aria-label="Orders flow from Shopify to Cirro. GitHub Actions reads Cirro at 00:30 and 03:30 Riga and builds a handoff file at 04:00. A planned Claude cloud task reads it, updates Shopify and the tracker page. You review and start the live fixer by hand.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g id="edges" style="color:var(--mut)"></g>
+<g id="nodes"></g>
+<circle id="dot" class="dot" r="7" cx="-20" cy="-20"/>
+<text class="lbl" x="500" y="12" text-anchor="middle">new orders flow from Shopify into Cirro (the sync you switch on at 01:30)</text>
+</svg>
+</figure>
+<div class="card st"><h2>Current state <span class="small" id="asof"></span></h2><div class="small" id="stnote"></div><table><thead><tr><th>Piece</th><th>State</th><th>Last run or note</th></tr></thead><tbody id="sttab"></tbody></table></div>
+<div class="panel">
+  <div class="card">
+    <h2 id="ttl">Press Play</h2>
+    <div id="who" class="small"></div>
+    <p id="txt" style="margin:8px 0 0">The flow runs from 00:30 to about 11:00 Riga time.</p>
+    <div class="bar">
+      <button id="play">Play</button><button id="prev">Back</button><button id="next">Next</button><button id="speed">Speed: normal</button>
+    </div>
+    <p class="small" style="margin-bottom:0">Times are Riga winter time (UTC+2). In summer the cloud runs shift one hour later by your clock.</p>
+  </div>
+  <div class="card"><ol class="steps" id="list"></ol></div>
+</div>
+</main>
+<script>
+(function(){
+var N={
+ shopify:{x:800,y:40,t:"Shopify",s:"customer orders",k:"data"},
+ cirro:{x:30,y:170,t:"Cirro (GCF)",s:"warehouse system",k:"data"},
+ you:{x:30,y:400,t:"You (Riga)",s:"review and approve",k:"you"},
+ dry:{x:300,y:40,t:"Fixer dry run",s:"Actions, report only",k:"act"},
+ hand:{x:300,y:170,t:"Handoff build",s:"Actions, read only",k:"act"},
+ live:{x:300,y:300,t:"Fixer live",s:"Actions, you start it",k:"act"},
+ state:{x:570,y:170,t:"state branch",s:"repo: orders, handoff",k:"data"},
+ claude:{x:570,y:300,t:"Claude cloud task",s:"planned: Shopify and page",k:"plan"},
+ tracker:{x:800,y:412,t:"Tracker page",s:"everyone can open it",k:"data"}
+};
+var E={
+ sync:{d:"M885,40 L885,18 L115,18 L115,170",l:"sync",lx:500,ly:32},
+ dryread:{d:"M200,180 L250,180 L250,68 L300,68",l:"",lx:0,ly:0},
+ dryyou:{d:"M300,82 L275,82 L275,435 L200,435",l:"report file",lx:282,ly:260,rot:1},
+ handread:{d:"M200,205 L300,205",l:"read",lx:250,ly:200},
+ handstate:{d:"M470,205 L570,205",l:"save",lx:520,ly:200},
+ youlive:{d:"M200,415 L250,415 L250,342 L300,342",l:"start",lx:225,ly:410},
+ liveread:{d:"M115,226 L115,328 L300,328",l:"creates and recreates",lx:150,ly:322},
+ livestate:{d:"M470,314 L530,314 L530,220 L570,220",l:"",lx:0,ly:0},
+ stateclaude:{d:"M655,233 L655,300",l:"read",lx:672,ly:268,plan:1},
+ claudeshop:{d:"M740,328 L885,328 L885,96",l:"tags and tracking",lx:810,ly:322,plan:1},
+ claudetrk:{d:"M655,356 L655,440 L800,440",l:"publish",lx:700,ly:434,plan:1}
+};
+var S=[
+ {time:"00:30",who:"GitHub Actions",tag:"live",t:"Morning check before the sync",x:"A cloud script reads yesterday's open exceptions and drafts from Cirro and writes a report. Nothing is changed. If something is urgent you can fix it before the sync.",nodes:["dry","cirro","you"],edges:["dryread","dryyou"]},
+ {time:"01:30",who:"You",tag:"you",t:"You enable the sync",x:"Shopify orders flow into Cirro. This step stays manual.",nodes:["you","shopify","cirro"],edges:["sync"]},
+ {time:"03:30",who:"GitHub Actions",tag:"live",t:"Check what is left after the sync",x:"The same dry run again. It sorts what remains into fixable by rule and needs a person (missing house number, PO box, 3 pan sets). Still report only.",nodes:["dry","cirro","you"],edges:["dryread","dryyou"]},
+ {time:"04:00",who:"GitHub Actions",tag:"live",t:"Build the handoff file",x:"Reads Cirro (read only) and saves the list of recreated orders, their status and tracking, plus the tracker data, to the state branch. No customer details.",nodes:["hand","cirro","state"],edges:["handread","handstate"]},
+ {time:"04:45",who:"Claude cloud task",tag:"planned",t:"Shopify steps and tracker page",x:"Planned. A Claude cloud task reads the handoff file, tags orders and adds the Cirro code, pushes tracking without emailing customers, and publishes the tracker page. Needs one test before it goes live.",nodes:["claude","state","shopify","tracker"],edges:["stateclaude","claudeshop","claudetrk"]},
+ {time:"08:00",who:"You, then Actions",tag:"you",t:"Review, then start the live fixer",x:"You read the report. For orders the rules can fix, you start the live run by hand: it types LIVE, has a cap on orders, creates the corrected orders in Cirro and saves its state. Today it is started by hand on purpose.",nodes:["you","live","cirro","state"],edges:["youlive","liveread","livestate"]},
+ {time:"11:00",who:"GitHub Actions",tag:"planned",t:"Duplicate check",x:"Planned in the cloud. Looks for two live Cirro orders for the same Shopify order. Expected result: zero. Today you run it by hand.",nodes:["hand","cirro"],edges:["handread"]}
+];
+var NS="http://www.w3.org/2000/svg",gE=document.getElementById("edges"),gN=document.getElementById("nodes"),dot=document.getElementById("dot");
+var ep={},nd={};
+Object.keys(E).forEach(function(k){var e=E[k],p=document.createElementNS(NS,"path");p.setAttribute("d",e.d);p.setAttribute("class","edge"+(e.plan?" plan":""));p.setAttribute("marker-end","url(#ar)");gE.appendChild(p);ep[k]=p;
+ if(e.l){var t=document.createElementNS(NS,"text");t.setAttribute("class","lbl");t.setAttribute("x",e.lx);t.setAttribute("y",e.ly);t.setAttribute("text-anchor","middle");if(e.rot)t.setAttribute("transform","rotate(-90 "+e.lx+" "+e.ly+")");t.textContent=e.l;gE.appendChild(t);}});
+Object.keys(N).forEach(function(k){var n=N[k],g=document.createElementNS(NS,"g");g.setAttribute("class","node "+n.k);
+ g.innerHTML='<rect x="'+n.x+'" y="'+n.y+'" width="170" height="56" rx="9"/><text x="'+(n.x+85)+'" y="'+(n.y+24)+'" text-anchor="middle">'+n.t+'</text><text class="t2" x="'+(n.x+85)+'" y="'+(n.y+42)+'" text-anchor="middle">'+n.s+'</text>';
+ g.insertAdjacentHTML("beforeend",'<circle class="lamp na" id="lamp-'+k+'" cx="'+(n.x+156)+'" cy="'+(n.y+14)+'" r="6"/>');gN.appendChild(g);nd[k]=g;});
+var list=document.getElementById("list");
+S.forEach(function(s,i){var li=document.createElement("li");li.innerHTML="<b>"+s.time+"</b><span>"+s.t+' <span class="tag '+s.tag+'">'+(s.tag==="planned"?"planned":s.tag==="you"?"you":"works today")+"</span></span>";li.onclick=function(){go(i,true)};list.appendChild(li);});
+var cur=-1,playing=false,speed=1,timer=null,raf=null,gen=0;
+function clearOn(){Object.keys(ep).forEach(function(k){ep[k].classList.remove("on")});Object.keys(nd).forEach(function(k){nd[k].classList.remove("on")});dot.setAttribute("cx",-20);}
+function moveDot(id,done,my){var p=ep[id],len=p.getTotalLength(),t0=null,dur=1400/speed;p.classList.add("on");
+ function f(ts){if(my!==gen)return;if(t0===null)t0=ts;var q=Math.min(1,(ts-t0)/dur),pt=p.getPointAtLength(len*q);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);if(q<1)raf=requestAnimationFrame(f);else done();}
+ raf=requestAnimationFrame(f);}
+function go(i,manual){gen++;var my=gen;cancelAnimationFrame(raf);clearTimeout(timer);if(manual)setPlay(false);
+ cur=(i+S.length)%S.length;var s=S[cur];clearOn();
+ document.getElementById("ttl").textContent=s.time+"  "+s.t;
+ document.getElementById("who").textContent=s.who+(s.tag==="planned"?" (planned, not built yet)":"");
+ document.getElementById("txt").textContent=s.x;
+ Array.prototype.forEach.call(list.children,function(li,j){li.classList.toggle("on",j===cur)});
+ s.nodes.forEach(function(n){nd[n].classList.add("on")});
+ var k=0;(function nxt(){if(my!==gen)return;if(k>=s.edges.length){if(playing)timer=setTimeout(function(){if(my===gen)go(cur+1,false)},1800/speed);return;}moveDot(s.edges[k++],nxt,my);})();
+}
+function setPlay(v){playing=v;document.getElementById("play").textContent=v?"Pause":"Play";}
+document.getElementById("play").onclick=function(){if(playing){setPlay(false);gen++;cancelAnimationFrame(raf);clearTimeout(timer);}else{setPlay(true);go(cur<0?0:cur,false);}};
+document.getElementById("next").onclick=function(){go(cur+1,true)};
+document.getElementById("prev").onclick=function(){go(cur<=0?S.length-1:cur-1,true)};
+function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);return m<60?m+" min ago":m<2880?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
+function lamp(k,c){var e=document.getElementById("lamp-"+k);if(e)e.setAttribute("class","lamp "+c)}
+function row(a,c,t,n){return "<tr><td>"+a+'</td><td><span class="pill '+c+'">'+t+"</span></td><td>"+n+"</td></tr>"}
+function loadStatus(){fetch("status.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
+ var W=s.workflows,cls=function(w){return !w?"na":w.state==="success"?"ok":(w.state==="in_progress"||w.state==="queued")?"run":"bad"},txt=function(w){return !w?"no run yet":w.state==="success"?"worked":(w.state==="in_progress"?"running":w.state)};
+ var rows="";
+ [["dry","fixer-dry-run","Fixer dry run"],["live","fixer-live","Fixer live (by hand)"],["hand","handoff","Handoff build"]].forEach(function(a){var w=W[a[1]];lamp(a[0],cls(w));rows+=row(a[2],cls(w),txt(w),w?ago(w.at)+", started by "+(w.how==="workflow_dispatch"?"hand":"schedule"):"")});
+ var c=s.tracker.counts;lamp("state","ok");lamp("claude","na");lamp("cirro","ok");lamp("shopify","ok");lamp("you","ok");lamp("tracker","ok");
+ rows+=row("State branch","ok","saved","orders log and handoff file on GitHub");
+ rows+=row("Tracker page","ok","published","built "+ago(s.tracker.built)+": "+c.synced+" synced, "+c.pending+" pending, "+(c.nopush||0)+" no push needed, "+c.problem+" problem, "+c.cancelled+" cancelled");
+ rows+=row("Fixer today","ok","checked","fixed "+s.fixer_today.fixed+", needs a person "+s.fixer_today.needs_person+" ("+s.fixer_today.missing_house_number+" missing house number), PO box skipped "+s.fixer_today.po_box_skipped);
+ rows+=row("Claude cloud task","na","planned","not built yet");
+ document.getElementById("sttab").innerHTML=rows;
+ document.getElementById("asof").textContent="as of "+new Date(s.generated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+ var age=Math.round((Date.now()-new Date(s.generated))/3600000);document.getElementById("stnote").textContent="Live: this page re-reads the status every minute. GitHub updates it at the start and end of every run."+(age>26?" Warning: no update for "+age+" hours, a scheduled run may have failed.":"");
+}).catch(function(){document.getElementById("stnote").textContent="status.json not loaded."});}
+loadStatus();setInterval(loadStatus,60000);
+document.getElementById("speed").onclick=function(){speed=speed===1?2:speed===2?0.5:1;this.textContent="Speed: "+(speed===1?"normal":speed===2?"fast":"slow");};
+setTimeout(function(){document.getElementById("play").click()},600);
+})();
+</script>
+</body>
+</html>
