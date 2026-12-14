@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-14T12:43:06.527Z",
+ "generated": "2026-12-14T12:49:48.326Z",
  "workflows": {
   "fixer-dry-run": {
-   "state": "in_progress",
-   "at": "2026-12-14T12:43:06.527Z",
+   "state": "success",
+   "at": "2026-12-14T12:49:48.325Z",
    "url": "https://github.com/ansil-plateful/plateful-warehouse-ops/actions/runs/49288835646",
    "how": "workflow_dispatch"
   },
@@ -34,10 +34,13 @@
  },
  "fixer_today": {
   "fixed": 0,
+  "failed": 0,
   "needs_person": 82,
   "missing_house_number": 68,
   "po_box_skipped": 13,
-  "note": "cloud and Mac runs agree"
+  "mode": "dry run",
+  "at": "2026-12-14T12:49:48.326Z",
+  "note": "counts from the latest cloud run"
  },
  "built": {
   "Fixer dry run": "works",
